@@ -1,6 +1,6 @@
 # Prompt Majelis AI (Versi Terbaru)
 
-Prompt build untuk aplikasi grup chat multi-AI **Majelis AI** — 1 pemilik + 7 kursi AI (Muse, Arya, Bayu, Darma, Nara, Baskara, Danu). Berawal dari prompt [0xYAS](https://x.com/calbuldelis69/status/2124091160159469859) ("Musehood", 21 Nov 2026), dikembangkan 22–23 Nov 2026: semua kursi pakai model bawaan, satu mode kerja, aturan anti-mentok, panel Ringkasan Tugas, kerjaan per grup + Memori Majelis otomatis. Diperbarui 29 Nov 2026: **Memori Inti** — satu memori pusat bersama (agentic memory) yang dibaca semua kursi di semua ruangan.
+Prompt build untuk aplikasi grup chat multi-AI **Majelis AI** — 1 pemilik + 7 kursi AI (Muse, Arya, Bayu, Darma, Nara, Baskara, Danu). Berawal dari prompt [0xYAS](https://x.com/calbuldelis69/status/2124091160159469859) ("Musehood", 21 Nov 2026), dikembangkan 22–23 Nov 2026: semua kursi pakai model bawaan, satu mode kerja, aturan anti-mentok, panel Ringkasan Tugas, kerjaan per grup + Memori Majelis otomatis. Diperbarui 29 Nov 2026: **Memori Inti** — satu memori pusat bersama (agentic memory) yang dibaca semua kursi di semua ruangan. Diperbarui lagi di hari yang sama: tampilan diganti total ke gaya Grok (monokrom hitam-putih, minimal, lega) dan panel Ringkasan Tugas sekarang bisa ditutup dan dibuka lagi.
 
 Ganti `(nama sendiri)` dengan nama kamu. Isi Base URL + API key gateway sendiri di pengaturan (disimpan, tidak dipakai — semua kursi saat ini pakai model bawaan aplikasi).
 
@@ -50,7 +50,7 @@ GAYA BICARA
 - Semua kursi bicara casual — bahasa Indonesia santai sehari-hari, kesimpulan dulu, tanpa filler, tanpa nada esai formal. Balasan chat biasa maksimal 2-3 kalimat pendek; deliverable kerja (rencana, draf, kode, laporan, ringkasan akhir) boleh lebih panjang tapi tetap ringkas, terstruktur, tanpa pembuka panjang. Pengumuman mulai/selesai tugas dari Muse juga casual ("Gas — …", "Beres — …").
 
 RINGKASAN TUGAS
-- Panel "Ringkasan Tugas" selalu terlihat di atas chat (per ruangan): status Dikerjakan (oranye berdenyut) / Beres (hijau), siapa yang mengerjakan, dan cuplikan hasilnya. Muse mengumumkan mulai dan selesainya tugas di chat.
+- Panel "Ringkasan Tugas" tampil di atas chat (per ruangan): status Dikerjakan / Beres, siapa yang mengerjakan, dan cuplikan hasilnya. Muse mengumumkan mulai dan selesainya tugas di chat. Panel ini BISA DITUTUP pakai tombol × di header panel — area chat melebar mengisi ruangnya — dan dibuka lagi pakai tombol pill "Ringkasan Tugas" di header chat. Status buka/tutup panel tersimpan di pengaturan aplikasi, jadi tidak balik terbuka sendiri saat ganti ruangan atau refresh.
 - WorkingBar di atas composer menampilkan "<kursi> sedang mengerjakan: <tugas> — <langkah>…" selama ada langkah kursi yang berjalan.
 
 KERJAAN, MEMORI MAJELIS & MEMORI INTI
@@ -63,6 +63,8 @@ KERJAAN, MEMORI MAJELIS & MEMORI INTI
 
 TAMPILAN
 - Layout ala Discord 3 kolom: kiri daftar kanal (#umum, #tugas, #gambar) + daftar kursi; tengah chat; kanan panel Anggota. Di HP, panel kiri dan kanan jadi drawer geser.
+- Kulit visual gaya Grok (xAI): MONOKROM hitam-putih. Latar hitam pekat #000000; panel/sidebar/kartu lapisan flat abu nyaris hitam (#0A0A0A / #111111 / #171717) dengan border hairline #262626; teks putih #FFFFFF, sekunder abu netral #A3A3A3. Tidak ada warna aksen, tidak ada gradasi, tidak ada glow, tidak ada glassmorphism, tidak ada badge dekoratif.
+- Tombol utama dan tombol kirim berbentuk pill putih dengan teks hitam. Kanal aktif ditandai permukaan putih ±9% + teks putih penuh, tanpa strip warna. Nama kursi TIDAK memakai warna per kursi — semua nama putih/abu netral, ring avatar hairline abu. Padding lega (sparse) ala Grok, ikon garis tipis monokrom, tipografi sans bersih satu keluarga (monospace hanya untuk jam/metrics).
 - Header satu baris ramping berisi foto grup, nama grup "Majelis AI", dan subjudul "Pemilik (nama sendiri) - Admin Muse - Hadir 8/8". Strip kursi bisa scroll menyamping, berisi avatar, nama, chip peran, dan titik kehadiran.
 - Bubble chat ramping: avatar kecil, nama + peran + jam dalam satu baris kecil, isi pesan di bawahnya.
 - Chip aksi di atas composer: @ Kursi, Tanya Progres, Buat Gambar. Composer menempel di bawah (sticky) dan tidak pernah diblokir: tombol kirim hanya mati kalau draf kosong, "Tanya Progres" tidak pernah mati, pesan yang dikirim saat kursi sedang bekerja langsung muncul di chat dan antre di belakang pipeline ruangan itu; tiap ruangan bekerja sendiri-sendiri dan bisa berjalan bersamaan, indikator sibuk per ruangan.
