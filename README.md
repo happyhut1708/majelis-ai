@@ -1,6 +1,6 @@
 # Prompt Majelis AI (Versi Terbaru)
 
-Prompt build untuk aplikasi grup chat multi-AI **Majelis AI** — 1 pemilik + 7 kursi AI (Muse, Arya, Bayu, Darma, Nara, Baskara, Danu). Berawal dari prompt [0xYAS](https://x.com/calbuldelis69/status/2124091160159469859) ("Musehood", 21 Nov 2026), dikembangkan 22–23 Nov 2026: semua kursi pakai model bawaan, satu mode kerja, aturan anti-mentok, panel Ringkasan Tugas, kerjaan per grup + Memori Majelis otomatis.
+Prompt build untuk aplikasi grup chat multi-AI **Majelis AI** — 1 pemilik + 7 kursi AI (Muse, Arya, Bayu, Darma, Nara, Baskara, Danu). Berawal dari prompt [0xYAS](https://x.com/calbuldelis69/status/2124091160159469859) ("Musehood", 21 Nov 2026), dikembangkan 22–23 Nov 2026: semua kursi pakai model bawaan, satu mode kerja, aturan anti-mentok, panel Ringkasan Tugas, kerjaan per grup + Memori Majelis otomatis. Diperbarui 29 Nov 2026: **Memori Inti** — satu memori pusat bersama (agentic memory) yang dibaca semua kursi di semua ruangan.
 
 Ganti `(nama sendiri)` dengan nama kamu. Isi Base URL + API key gateway sendiri di pengaturan (disimpan, tidak dipakai — semua kursi saat ini pakai model bawaan aplikasi).
 
@@ -53,9 +53,13 @@ RINGKASAN TUGAS
 - Panel "Ringkasan Tugas" selalu terlihat di atas chat (per ruangan): status Dikerjakan (oranye berdenyut) / Beres (hijau), siapa yang mengerjakan, dan cuplikan hasilnya. Muse mengumumkan mulai dan selesainya tugas di chat.
 - WorkingBar di atas composer menampilkan "<kursi> sedang mengerjakan: <tugas> — <langkah>…" selama ada langkah kursi yang berjalan.
 
-KERJAAN & MEMORI MAJELIS
+KERJAAN, MEMORI MAJELIS & MEMORI INTI
 - Sidebar disusun PER KERJAAN: tiap kerjaan adalah grup chat sendiri dengan kursi yang dipilih sendiri; satu kursi bisa melayani banyak kerjaan; #umum tetap ada untuk semua kursi. Kerjaan bawaan: "Naskah & Nalar", "Bug Bounty", "Visual", "Riset", "Clipping & Video". Kerjaan baru dibuat dari tombol "+" (nama + centang kursi); nama dan anggota kerjaan bisa diubah kapan saja; menghapus kerjaan memindahkan pesannya ke #umum dan menghapus memorinya.
 - Memori Majelis otomatis per ruangan: catatan abadi (keputusan/koreksi/preferensi/status/catatan). Setiap balasan kursi menyertakan blok memori ruangan itu, jadi semua kursi membacanya sebelum menjawab. Setelah tiap alur percakapan, Muse mengekstrak hanya fakta abadi yang baru, membuang duplikat, dan menyimpannya — tanpa langkah manual. Catatan bisa dilihat per ruangan di panel Memori dan dihapus satu per satu.
+- MEMORI INTI (agentic memory bersama): satu teks memori pusat untuk SELURUH aplikasi, diisi dan diedit pemilik lewat field "Memori Inti" (textarea) di dalam Pengaturan. Isinya: siapa pemiliknya, aturan kerja, keputusan, koreksi, preferensi, dan status proyek — semua yang berlaku lintas ruangan.
+- Memori Inti disuntikkan VERBATIM di awal SETIAP panggilan model untuk semua kursi — balasan chat, langkah pipeline tugas, penilaian klasifikasi perintah kerja, dan prompt gambar — sebelum persona kursi dan sebelum blok Memori Majelis ruangan. Urutan konteks tiap panggilan: Memori Inti → persona kursi → memori ruangan → riwayat chat.
+- Karena teks yang sama dibaca semua kursi di semua ruangan, semua kursi berbagi ingatan yang sama (shared memory): keputusan dan koreksi yang ditulis sekali di Memori Inti langsung berlaku di semua ruangan, tanpa menyalin manual. Memori Majelis per ruangan tetap ada untuk catatan khusus ruangan itu; kalau isinya bertabrakan dengan Memori Inti, Memori Inti yang menang.
+- Memori Inti TIDAK berubah otomatis — hanya berubah saat pemilik mengeditnya di Pengaturan. Pengaturan menampilkan jumlah karakter Memori Inti yang tersimpan.
 
 TAMPILAN
 - Layout ala Discord 3 kolom: kiri daftar kanal (#umum, #tugas, #gambar) + daftar kursi; tengah chat; kanan panel Anggota. Di HP, panel kiri dan kanan jadi drawer geser.
